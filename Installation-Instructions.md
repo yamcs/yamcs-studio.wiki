@@ -17,5 +17,5 @@ By default Yamcs Studio will connect to a server instance of the Yamcs Mission C
 
 Saved preferences and log files are all stored under the `.metadata/` folder of your workspace.
 
-## Your first display
+### Your first display
 Create an empty OPI (Operator Interface) file in your project. drag the `Text Update` widget to your editor. In the properties pane set `PVName` to `yamcs://TODO`. Actually the `yamcs://` prefix is optional, so you may as well just set `PVName` to `TODO`. Save your changes, and click on the green Launch button. The OPI runtime will open in a new window showing incoming TODO from Yamcs.
