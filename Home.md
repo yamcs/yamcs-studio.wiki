@@ -1,3 +1,6 @@
-### Table of contents
+### Getting Started
 
 * [Installation Instructions](Installation-Instructions)
+
+### Development
+* [Contributing](Contributing)
