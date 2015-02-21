@@ -2,7 +2,7 @@
 
 ### Install a JRE/JDK
 You will need a Java 8 runtime in your path. Verify this from a command prompt.
-```shell
+```
 $ java -version
 java version "1.8.0"
 [...]
