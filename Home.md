@@ -1,1 +1,3 @@
-Welcome to the yamcs-studio wiki!
+### Table of contents
+
+* [Installation Instructions](Installation-Instructions)
