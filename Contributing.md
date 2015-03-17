@@ -25,7 +25,7 @@ Development mode is launched from within an Eclipse instance.
 - Import all the maven projects into the workspace by right clicking in the navigator and choosing `Import > Existing Maven Projects`.
 - Open `yamcs-studio-repository/yamcs-studio.product`.
 
-![Product Testing](/images/product-testing.png)
+![Product Testing](https://github.com/yamcs/yamcs-studio/wiki/images/product-testing.png)
 
 - Click 'Synchronize'.
 - Click 'Launch an Eclipse Application'
