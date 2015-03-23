@@ -1,25 +1,46 @@
 Yamcs Studio is an Eclipse RCP project leveraging the Eclipse Workbench. The build process uses Maven with Tycho. This combination makes it trivial to do headless builds and control dependencies in a more central manner.
 
+Since Yamcs-Studio includes many features and plugins from CS-Studio, these projects are managed using git submodules. We could have also set up some central repository with all the CS-Studio binaries, but it's a lot more useful if you have the source code on your developer machine so that you can easily navigate the code, and make changes to it within Eclipse.
 
-### Requirements
-* Eclipse for RCP developers
+
+### Prerequisites
+* Eclipse for RCP developers (Luna recommended)
 * JDK 8
 * Maven
 
-### Compiling CS-Studio
-Yamcs Studio includes many plugins and features that were repackaged from CS-Studio. Before going any further it is essential that you follow their development guidelines first. Refer to their extensive online documentation at http://cs-studio.sourceforge.net/docbook/.
+### Developer Setup
+* Clone the repository
+        git clone https://github.com/yamcs/yamcs-studio.git
+* Update the `.git/config` with the CS-Studio submodules information.
+        git submodule init
+* Clone all git submodules as well. They are 'separate' nested git repositories. Read up on this, if this is new to you.
+        git submodule update
+* Run the `make-platform.sh` helper script. This will guide you through the whole process of setting up the CS-Studio dependencies.
+        ./make-platform.sh
+* With that done, you can now build the actual source code of Yamcs-Studio. Just use maven for that (the `verify` is recommend by the CS-Studio people, but need to check up on that)
+        mvn clean verify
+* The final Products can be found in `yamcs-studio-repository/target/products/`. We currently generate 64-bit versions for Mac, Linux and Windows.
 
-### Compiling Yamcs-Studio
-The build is split into two steps due to the use of some POM-first artifacts. To build everything do:
+### Keeping it up-to-date
+In general we try to stick to a stable version of our upstream CS-Studio dependencies so that you don't need to go through that lengthy process every time. Assuming that none of the submodules were updated, you typically only run `mvn clean verify` to generate the Yamcs-Studio product.
 
-```shell
-./buildall.sh
+If, however, `git status` starts outputting weird error messages, it may be time for you to update your entire CS-Studio Platform. You'll want to do something like this:
 ```
+git submodule update
+./make-platform.sh
+mvn clean verify
+```
+This will give you the option to update your platform in-place, or to replace it entirely.
 
-This will first build the `yamcs-studio-bundles` reactor (deploying artifacts to the configured target platform), and will then (in a separate maven reactor) build the manifest-first projects under `yamcs-studio-tycho`.
+### Debugging final products
+Launch the product from a console to see the output, or alternatively refer to the log file in the `.metadata/.log` file of your workspace.
 
-### Running in development mode
-Development mode is launched from within an Eclipse instance.
+
+### Next up, Eclipse
+
+*TODO thi*
+
+With the previous steps all successfully completed, we now continue with getting it working from within Eclipse. This requires a bit more manual set-up, but the end result is worth it, since you will not have to sit through a 15-minute `mvn clean verify` on every change.
 
 - If you haven't already, install the m2e connectors for buildhelper-maven-plugin and the tycho-configurator by going to `Preferences > Maven > Discover > Open Catalog`
 - Import all the maven projects into the workspace by right clicking in the navigator and choosing `Import > Existing Maven Projects`.
@@ -30,12 +51,6 @@ Development mode is launched from within an Eclipse instance.
 - Click 'Synchronize'.
 - Click 'Launch an Eclipse Application'
 
-Unfortunately this will fail the first time, because we need to do some tweaks to the generated launch file. If anybody knows a way around this, please let us know. The reason it fails is because some artifacts exist as multiple versions, and when updating the launch file, the latest version will systematically be included. Some plugins however, require a lower version, which then of course breaks the launch. The way to work around it, is to open the launch configuration (`Run > Run Configurations...`), in the tab Plugins of the yamcs-studio.product configuration, choose a lower version for both javax.servlet and org.antlr.runtime. You'll have to do this workaround every time you perform the synchronize/launch dance.
+Unfortunately this will fail the first time, because we need to do some tweaks to the generated launch file. If anybody knows a way around this, please let us know. The reason it fails, is because some artifacts exist as multiple versions, and when updating the launch file, the latest version will systematically be included. Some plugins however, require a lower version, which then of course breaks the launch. The way to work around it, is to open the launch configuration (`Run > Run Configurations...`), in the tab Plugins of the yamcs-studio.product configuration, choose a lower version for both javax.servlet and org.antlr.runtime. You'll have to do this workaround every time you perform the synchronize/launch dance.
 
 I would also recommend to tick the option 'Validate plug-ins automatically prior to launching'. This will save you time.
-
-### Generating a final product
-Products are not generated from within Eclipse. We rely on Tycho for this. After executing the aforementioned `buildall.sh`, you can find the compressed products under `yamcs-studio-repository/target/products/`. We currently generate 64-bit versions for Mac, Linux and Windows.
-
-### Debugging final products
-Launch the product from a console to see the output, or alternatively refer to the log file in the `.metadata/.log` file of your workspace.
