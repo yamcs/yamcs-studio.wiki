@@ -24,8 +24,8 @@ Since Yamcs-Studio includes many features and plugins from CS-Studio, these proj
 * Run the `make-platform.sh` helper script. This will guide you through the whole process of setting up the CS-Studio dependencies.
 ```
     ./make-platform.sh
-`
-* With that done, you can now generate the actual Yamcs-Studio product. We use maven for that, but since we need to use two different reactors, we have a simple wrapper script that builds both:
+```
+* With that out of the way, we're now ready to generate the actual Yamcs-Studio product. We use maven for that, but since we need to use two different reactors, we have a simple wrapper script that builds both:
 ```
     ./make-product.sh
 ```
