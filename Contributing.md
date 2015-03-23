@@ -10,25 +10,35 @@ Since Yamcs-Studio includes many features and plugins from CS-Studio, these proj
 
 ### Developer Setup
 * Clone the repository
-        git clone https://github.com/yamcs/yamcs-studio.git
+```
+    git clone https://github.com/yamcs/yamcs-studio.git
+```
 * Update the `.git/config` with the CS-Studio submodules information.
-        git submodule init
+```
+    git submodule init
+```
 * Clone all git submodules as well. They are 'separate' nested git repositories. Read up on this, if this is new to you.
-        git submodule update
+```
+    git submodule update
+```
 * Run the `make-platform.sh` helper script. This will guide you through the whole process of setting up the CS-Studio dependencies.
-        ./make-platform.sh
-* With that done, you can now build the actual source code of Yamcs-Studio. Just use maven for that (the `verify` is recommend by the CS-Studio people, but need to check up on that)
-        mvn clean verify
+```
+    ./make-platform.sh
+`
+* With that done, you can now generate the actual Yamcs-Studio product. We use maven for that, but since we need to use two different reactors, we have a simple wrapper script that builds both:
+```
+    ./make-product.sh
+```
 * The final Products can be found in `yamcs-studio-repository/target/products/`. We currently generate 64-bit versions for Mac, Linux and Windows.
 
 ### Keeping it up-to-date
-In general we try to stick to a stable version of our upstream CS-Studio dependencies so that you don't need to go through that lengthy process every time. Assuming that none of the submodules were updated, you typically only run `mvn clean verify` to generate the Yamcs-Studio product.
+In general we try to stick to a stable version of our upstream CS-Studio dependencies so that you don't need to go through that lengthy process every time. Assuming that none of the submodules were updated, you typically only run `make-product.sh` to generate the Yamcs-Studio product.
 
 If, however, `git status` starts outputting weird error messages, it may be time for you to update your entire CS-Studio Platform. You'll want to do something like this:
 ```
 git submodule update
 ./make-platform.sh
-mvn clean verify
+./make-product.sh
 ```
 This will give you the option to update your platform in-place, or to replace it entirely.
 
@@ -38,7 +48,7 @@ Launch the product from a console to see the output, or alternatively refer to t
 
 ### Next up, Eclipse
 
-*TODO thi*
+*TODO this section is not yet up-to-date. Refer to the documentation of CS-Studio for extra tweaks needed in your Eclipse preferences*
 
 With the previous steps all successfully completed, we now continue with getting it working from within Eclipse. This requires a bit more manual set-up, but the end result is worth it, since you will not have to sit through a 15-minute `mvn clean verify` on every change.
 
