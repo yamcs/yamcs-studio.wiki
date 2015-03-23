@@ -41,7 +41,7 @@ git submodule update
 ./make-platform.sh
 ./make-product.sh
 ```
-This will give you the option to update your platform in-place, or to replace it entirely.
+This will give you the option to update your platform in-place, or to replace it entirely. Be aware that `git submodule update` will really update your submodules, thereby losing any local uncommited changes you may have made in there. This is because submodules by default are set to a detached HEAD. If you want to keep your changes when updating submodules, set them aside using `git stash`, or commit them on a branch which you can `git checkout` again after having updated your submodules.
 
 ### Debugging final products
 Launch the product from a console to see the output, or alternatively refer to the log file in the `.metadata/.log` file of your workspace.
