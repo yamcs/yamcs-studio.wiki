@@ -12,6 +12,7 @@ Since Yamcs-Studio includes many features and plugins from CS-Studio, these proj
 * Clone the repository
 ```
     git clone https://github.com/yamcs/yamcs-studio.git
+    cd yamcs-studio
 ```
 * Update the `.git/config` with the CS-Studio submodules information.
 ```
