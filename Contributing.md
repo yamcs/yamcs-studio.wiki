@@ -1,4 +1,4 @@
-Yamcs Studio is an Eclipse RCP project leveraging the Eclipse Workbench. The build process uses Maven with Tycho. This combination makes it trivial to do headless builds and control dependencies in a more central manner.
+Yamcs Studio is an Eclipse RCP project leveraging the Eclipse Workbench. The build process uses Maven with Tycho. This combination enables headless builds and improved dependency management.
 
 Since Yamcs-Studio includes many features and plugins from CS-Studio, these projects are managed using git submodules. We could have also set up some central repository with all the CS-Studio binaries, but it's a lot more useful if you have the source code on your developer machine so that you can easily navigate the code, and make changes to it within Eclipse.
 
