@@ -9,18 +9,10 @@ Since Yamcs-Studio includes many features and plugins from CS-Studio, these proj
 * Maven
 
 ### Developer Setup
-* Clone the repository
+* Clone the repository, including the CS-Studio submodules. These are 'separate' nested git repositories. Read up on this, if this is new to you. (Quick Tip: You can map them to some other directory in .git/config if you already cloned a copy elsewhere).
 ```
-    git clone https://github.com/yamcs/yamcs-studio.git
+    git clone --recursive https://github.com/yamcs/yamcs-studio.git
     cd yamcs-studio
-```
-* Update the `.git/config` with the CS-Studio submodules information.
-```
-    git submodule init
-```
-* Clone all git submodules as well. They are 'separate' nested git repositories. Read up on this, if this is new to you.
-```
-    git submodule update
 ```
 * Run the `make-platform.sh` helper script. This will guide you through the whole process of setting up the CS-Studio dependencies.
 ```
