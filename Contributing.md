@@ -49,17 +49,19 @@ Launch the product from a console to see the output, or alternatively refer to t
 
 ### Next up, Eclipse
 
-*TODO this section is not yet up-to-date. Refer to the documentation of CS-Studio for extra tweaks needed in your Eclipse preferences*
+With the previous steps all successfully completed, we now continue with getting it working from within Eclipse. This requires a bit more manual set-up, but the end result is worth it, since you will not have to sit through a 15-minute build on every change.
 
-With the previous steps all successfully completed, we now continue with getting it working from within Eclipse. This requires a bit more manual set-up, but the end result is worth it, since you will not have to sit through a 15-minute `mvn clean verify` on every change.
+- Go to `Preferences > Maven > Errors/Warnings`, select `Warning` or `Ignore` (you choose) for the setting `Plugin execution not covered by lifecycle configuration`.
 
-- If you haven't already, install the m2e connectors for buildhelper-maven-plugin and the tycho-configurator by going to `Preferences > Maven > Discover > Open Catalog`
-- Import all the maven projects into the workspace by right clicking in the navigator and choosing `Import > Existing Maven Projects`.
-- Open `yamcs-studio-repository/yamcs-studio.product`.
+- Configure a Target Platform by going to `Preferences > Plug-in Development > Target Platform`. We want to configure Eclipse so that it gives priority to the projects that are open in your workspace, and only then checks the local P2 repository which you built earlier. So click `Add...`. Choose to initialize with the `Current Target`. Click `Next`. Click `Add...` to add a directory. Choose the directory `css/local_p2_repository` that we generated earlier on the command line. Click `Finish`. And select that new entry as the active Target Platform. Close the preferences pane with `OK`.
 
+- Import the Yamcs-Studio maven projects under `yamcs-studio-tycho` into the workspace by right clicking in the navigator and choosing `Import > Maven > Existing Maven Projects`. We will leave it that for now, but you can come back to this dialog in the future when you want to study individual projects from the hundreds of CS-Studio projects that are included under `css`. You'll probably see a dialog to ask you to install some Maven plugin connectors. Click `Auto Select`, then `Finish` and follow the on-screen instructions.
+
+- Open `yamcs-studio-repository/yamcs-studio.product`
 ![Product Testing](https://github.com/yamcs/yamcs-studio/wiki/images/product-testing.png)
 
 - Click 'Synchronize'.
+
 - Click 'Launch an Eclipse Application'
 
 Unfortunately this will fail the first time, because we need to do some tweaks to the generated launch file. If anybody knows a way around this, please let us know. The reason it fails, is because some artifacts exist as multiple versions, and when updating the launch file, the latest version will systematically be included. Some plugins however, require a lower version, which then of course breaks the launch. The way to work around it, is to open the launch configuration (`Run > Run Configurations...`), in the tab Plugins of the yamcs-studio.product configuration, choose a lower version for both javax.servlet and org.antlr.runtime. You'll have to do this workaround every time you perform the synchronize/launch dance.
