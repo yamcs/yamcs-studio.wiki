@@ -1,16 +1,16 @@
-> _These guidelines are targeted at end-users._
+> _These guidelines are targeted at end-users. [Go here](Contributing) for instructions on setting up a developer build._
 
-### Install a JRE/JDK
-You will need a Java 8 runtime in your path. Verify this from a command prompt.
+### Install JDK
+You will need a Java 8 runtime in your path. Verify you see something simular by running this command:
 ```
-$ java -version
-java version "1.8.0"
+$ javac -version
+javac 1.8.0_31
 [...]
 ```
-Install a Java 8 runtime if you don't see similar output. We recommend the latest [Oracle JRE or JDK](http://www.oracle.com/technetwork/java/javase/downloads/). Alternatively you can target Yamcs Studio to the Java runtime of your choice by defining the `-vm` property in the root `yamcs-studio.ini` file (refer to [these instructions](https://wiki.eclipse.org/Eclipse.ini)).
+Install a Java 8 runtime if you don't see similar output. We currently recommend the latest [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). Alternatively, you can target Yamcs Studio to the Java runtime of your choice by defining the `-vm` property in the root `yamcs-studio.ini` file (refer to [these instructions](https://wiki.eclipse.org/Eclipse.ini)).
 
 ### Download Yamcs Studio
-[Download](https://github.com/yamcs/yamcs-studio/releases) the latest client release for your target platform. Extract to your preferred location and just launch it. You'll be greeted with an empty workspace.
+[Download](https://github.com/yamcs/yamcs-studio/releases) the latest client release for your platform. Extract to your preferred location and just launch it. You'll be greeted with an empty workspace.
 
 ### Configure connection to Yamcs
 By default Yamcs Studio will connect to a server instance of the Yamcs Mission Control System running on localhost. Depending on how Yamcs was deployed at your site, you may need to update these connection properties by opening the preferences from the menu and going down to `CSS Applications > Yamcs`.
