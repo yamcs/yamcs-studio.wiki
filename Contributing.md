@@ -52,10 +52,10 @@ With the previous steps all successfully completed, we now continue with getting
 - Open `yamcs-studio-repository/yamcs-studio.product`
 ![Product Testing](https://github.com/yamcs/yamcs-studio/wiki/images/product-testing.png)
 
-- Click 'Synchronize'.
+- Click `Synchronize`.
 
-- Click 'Launch an Eclipse Application'
+- Click `Launch an Eclipse Application`
 
-Unfortunately this will fail the first time, because we need to do some tweaks to the generated launch file. If anybody knows a way around this, please let us know. The reason it fails, is because some artifacts exist as multiple versions, and when updating the launch file, the latest version will systematically be included. Some plugins however, require a lower version, which then of course breaks the launch. The way to work around it, is to open the launch configuration (`Run > Run Configurations...`), in the tab Plugins of the yamcs-studio.product configuration, choose a lower version for both javax.servlet and org.antlr.runtime. You'll have to do this workaround every time you perform the synchronize/launch dance.
+Unfortunately this will fail the first time, because we need to do some tweaks to the generated launch file. If anybody knows a way around this, please let us know. The reason it fails, is because some artifacts exist as multiple versions, and when updating the launch file, the latest version will systematically be included. Some plugins however, require a lower version, which then of course breaks the launch. The way to work around it, is to open the launch configuration (`Run > Run Configurations...`), in the tab Plugins of the `yamcs-studio.product` configuration, choose a lower version for both `javax.servlet` and `org.antlr.runtime`. You'll have to do this workaround every time you perform the synchronize/launch dance.
 
-I would also recommend to tick the option 'Validate plug-ins automatically prior to launching'. This will save you time.
+I would also recommend to tick the option `Validate plug-ins automatically prior to launching`. This will save you time.
