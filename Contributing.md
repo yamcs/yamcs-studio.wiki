@@ -9,7 +9,7 @@ Since Yamcs-Studio includes many features and plugins from CS-Studio, these proj
 * Maven
 
 ### Developer Setup
-* Clone the repository, including the CS-Studio submodules. These are 'separate' nested git repositories. Read up on git-submodules, if this concept is new to you. (Quick Tip: You can map them to some other directory in `.git/config` if you already cloned a copy elsewhere).
+* Clone the repository, including the CS-Studio submodules. These are 'separate' nested git repositories. Read up on git-submodules, if this concept is new to you.
 ```
     git clone --recursive https://github.com/yamcs/yamcs-studio.git
     cd yamcs-studio
