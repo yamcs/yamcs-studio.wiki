@@ -9,20 +9,23 @@ Since Yamcs-Studio includes many features and plugins from CS-Studio, these proj
 * Maven
 
 ### Developer Setup
-* Clone the repository, including the CS-Studio submodules. These are 'separate' nested git repositories. Read up on git-submodules, if this concept is new to you.
+Clone the repository, including the CS-Studio submodules. These are 'separate' nested git repositories. Read up on git-submodules, if this concept is new to you.
 ```
-    git clone --recursive https://github.com/yamcs/yamcs-studio.git
-    cd yamcs-studio
+git clone --recursive https://github.com/yamcs/yamcs-studio.git
+cd yamcs-studio
 ```
-* Run the `make-platform.sh` helper script. This will guide you through the whole process of setting up the CS-Studio dependencies.
+
+Run the `make-platform.sh` helper script. This will do some checks and guide you through the whole process of setting up the CS-Studio dependencies.
 ```
-    ./make-platform.sh
+./make-platform.sh
 ```
-* With that out of the way, we're now ready to generate the actual Yamcs-Studio product. We use maven for that, but since we need to use two different reactors, we have a simple wrapper script that builds both:
+
+With that out of the way, we're now ready to generate the actual Yamcs-Studio product. There are two different maven reactors (one bundles up non-OSGI friendly dependencies), so use this simple wrapper script to build both:
 ```
-    ./make-product.sh
+./make-product.sh
 ```
-* The final Products can be found in `yamcs-studio-repository/target/products/`. We currently generate 64-bit versions for Mac, Linux and Windows.
+
+The final Products can be found in `yamcs-studio-repository/target/products/`. There are 64-bit versions for Mac, Linux and Windows.
 
 ### Keeping it up-to-date
 In general we try to stick to a stable version of our upstream CS-Studio dependencies so that you don't need to go through that lengthy process every time. Assuming that none of the submodules were updated, you typically only run `make-product.sh` to generate the Yamcs-Studio product.
