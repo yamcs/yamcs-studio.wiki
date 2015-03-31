@@ -1,5 +1,3 @@
-##Notes on git submodules
-
 This project includes some external CS-Studio submodules to make it easier to integrate documentation and write scripts that work on everyone's setup.
 
 You should read up on gitmodules if you plan on using its functionality, or if you want to try out some changes to the source-code contained therein.
