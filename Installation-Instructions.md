@@ -10,7 +10,7 @@ javac 1.8.0_31
 Install a Java 8 runtime if you don't see similar output. We currently recommend the latest [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). Alternatively, you can target Yamcs Studio to the Java runtime of your choice by defining the `-vm` property in the root `yamcs-studio.ini` file (refer to [these instructions](https://wiki.eclipse.org/Eclipse.ini)).
 
 ### Download Yamcs Studio
-[Download](https://github.com/yamcs/yamcs-studio/releases) the latest client release for your platform. Extract to your preferred location and just launch it. You'll be greeted with an empty workspace.
+[Download](https://github.com/yamcs/yamcs-studio/releases) the latest client release for your platform. Extract to your preferred location and just launch it. You'll be greeted with a workspace containing a `Sample MCS` project. This project is set up to run with a default-configured Yamcs Server.
 
 ### Configure connection to Yamcs
 By default Yamcs Studio will connect to a server instance of the Yamcs Mission Control System running on localhost. Depending on how Yamcs was deployed at your site, you may need to update these connection properties by opening the preferences from the menu and going to the `Yamcs` preference page.
