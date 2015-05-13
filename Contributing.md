@@ -5,7 +5,7 @@ Since Yamcs-Studio includes many features and plugins from CS-Studio, these proj
 
 ### Prerequisites
 * Eclipse for RCP developers (Luna recommended)
-* JDK 8
+* Oracle JDK 8
 * Maven
 
 ### Developer Setup
