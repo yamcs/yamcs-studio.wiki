@@ -48,11 +48,13 @@ With the previous steps all successfully completed, we now continue with getting
 
 - Go to `Preferences > Maven > Errors/Warnings`, select `Warning` or `Ignore` (you choose) for the setting `Plugin execution not covered by lifecycle configuration`.
 
-- For now, you'll need to install the Xtext SDK as well from this update site: http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/ I'm hoping to improve this in the future
+- Under `Preferences > Maven > Discovery`, click on the `Open Catalog` button and install the Tycho connector from there. This plugin will add support for Tycho artefacts to the integrated Maven build cycle.
+
+- For now, you'll need to install the Xtext SDK as well from this update site: http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/ I'm hoping to make this optional in the future (presumably by packaging it up in a bundle ourselves).
 
 - Configure a Target Platform by going to `Preferences > Plug-in Development > Target Platform`. We want to configure Eclipse so that it gives priority to the projects that are open in your workspace, and only then checks the local P2 repository which you built earlier. So click `Add...`. Choose to initialize with the `Current Target`. Click `Next`. Click `Add...` to add a directory. Choose the directory `css/local_p2_repository` that we generated earlier on the command line. Click `Finish`. And select that new entry as the active Target Platform. Close the preferences pane with `OK`.
 
-- Import the Yamcs-Studio maven projects under `yamcs-studio-tycho` into the workspace by right clicking in the navigator and choosing `Import > Maven > Existing Maven Projects`. We will leave it that for now, but you can come back to this dialog in the future when you want to study individual projects from the hundreds of CS-Studio projects that are included under `css`. You'll probably see a dialog to ask you to install some Maven plugin connectors. Click `Auto Select`, then `Finish` and follow the on-screen instructions.
+- Import the Yamcs-Studio maven projects under `yamcs-studio-tycho` into the workspace by right clicking in the navigator and choosing `Import > Maven > Existing Maven Projects`. We will leave it that for now, but you can come back to this dialog in the future when you want to study individual projects from the hundreds of CS-Studio projects that are included under `css`.
 
 - Open `yamcs-studio-repository/yamcs-studio.product`
 ![Product Testing](https://github.com/yamcs/yamcs-studio/wiki/images/product-testing.png)
