@@ -48,7 +48,7 @@ With the previous steps all successfully completed, we now continue with getting
 
 - Go to `Preferences > Maven > Errors/Warnings`, select `Warning` or `Ignore` (you choose) for the setting `Plugin execution not covered by lifecycle configuration`.
 
-- Under `Preferences > Maven > Discovery`, click on the `Open Catalog` button and install the Tycho connector from there. This plugin will add support for Tycho artefacts to the integrated Maven build cycle.
+- Under `Preferences > Maven > Discovery`, click on the `Open Catalog` button and install the Tycho Configurator from there. This plugin will add support for Tycho artefacts to the integrated Maven build cycle.
 
 - For now, you'll need to install the Xtext SDK as well from this update site: http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/ I'm hoping to make this optional in the future (presumably by packaging it up in a bundle ourselves).
 
