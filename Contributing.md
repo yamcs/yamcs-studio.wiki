@@ -54,9 +54,9 @@ With the previous steps all successfully completed, we now continue with getting
 
 - Configure a Target Platform by going to `Preferences > Plug-in Development > Target Platform`. We want to configure Eclipse so that it gives priority to the projects that are open in your workspace, and only then checks the local P2 repository which you built earlier. So click `Add...`. Choose to initialize with the `Current Target`. Click `Next`. Click `Add...` to add a directory. Choose the directory `css/local_p2_repository` that we generated earlier on the command line. Click `Finish`. And select that new entry as the active Target Platform. Close the preferences pane with `OK`.
 
-- Import the Yamcs-Studio maven projects under `yamcs-studio-tycho` into the workspace by right clicking in the navigator and choosing `Import > Maven > Existing Maven Projects`. 
+- Import the Yamcs-Studio maven projects under `yamcs-studio-tycho` into the workspace by right clicking in the navigator and choosing `Import > Maven > Existing Maven Projects`. Follow the on-screen instructions.
 
-- We will leave it like that for now, but you can come back to this dialog in the future when you want to study individual projects from the hundreds of CS-Studio projects that are included under `css`.
+- You can come back to this dialog when you want to checkout the source code of any of the hundreds of CS-Studio projects that are included under `css`.
 
 - Open `yamcs-studio-repository/yamcs-studio.product`
 ![Product Testing](https://github.com/yamcs/yamcs-studio/wiki/images/product-testing.png)
@@ -65,6 +65,10 @@ With the previous steps all successfully completed, we now continue with getting
 
 - Click `Launch an Eclipse Application`
 
-Unfortunately this will fail the first time, because we need to do some tweaks to the generated launch file. If anybody knows a way around this, please let us know. The reason it fails, is because some artifacts exist as multiple versions, and when updating the launch file, the latest version will systematically be included. Some plugins however, require a lower version, which then of course breaks the launch. The way to work around it, is to open the launch configuration (`Run > Run Configurations...`), in the tab Plugins of the `yamcs-studio.product` configuration, choose a lower version for both `javax.servlet` and `org.antlr.runtime`. You'll have to do this workaround every time you perform the synchronize/launch dance.
+This will give you a lot of error output the first time, but that's fine. We need to tweak the generated launch file first. Note that this launch file is specific to your Eclipse installation and should therefore not be version controlled.
+
+So, to fix the errors, open the launch configuration dialog (`Run > Run Configurations...`), and in the tab Plugins of the `yamcs-studio.product` configuration, include the lower version for both `javax.servlet` and `org.antlr.runtime` in the setup. 
+
+You'll have to do this workaround every time you perform the synchronize/launch dance. We have not yet found an elegant solution to this, so please be patient.
 
 I would also recommend to tick the option `Validate plug-ins automatically prior to launching`. This will save you time.
