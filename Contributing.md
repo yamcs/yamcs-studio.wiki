@@ -40,10 +40,6 @@ git submodule update
 ```
 This will give you the option to update your platform in-place, or to replace it entirely. Be aware that `git submodule update` will really update your submodules, thereby losing any local uncommited changes you may have made in there. This is because submodules by default are set to a detached HEAD. If you want to keep your changes when updating submodules, set them aside using `git stash`, or commit them on a branch which you can `git checkout` again after having updated your submodules.
 
-### Debugging final products
-Launch the product from a console to see the output, or alternatively refer to the log file in the `.metadata/.log` file of your workspace.
-
-
 ### Next up, Eclipse
 
 With the previous steps all successfully completed, we now continue with getting it working from within Eclipse. This requires a bit more manual set-up, but the end result is worth it, since you will not have to sit through a 15-minute build on every change.
@@ -69,7 +65,7 @@ With the previous steps all successfully completed, we now continue with getting
 
 This will give you a lot of error output the first time, but that's fine. We need to tweak the generated launch file first. Note that this launch file is specific to your Eclipse installation and should therefore not be version controlled.
 
-So, to fix the errors, open the launch configuration dialog (`Run > Run Configurations...`), and in the tab Plugins of the `yamcs-studio.product` configuration, include the lower version for both `javax.servlet` and `org.antlr.runtime` in the setup. 
+So, to fix the errors, open the launch configuration dialog (`Run > Run Configurations...`), and in the tab Plugins of the `yamcs-studio.product` configuration, include the lower version for both `javax.servlet` and `org.antlr.runtime` in the setup.
 
 You'll have to do this workaround every time you perform the synchronize/launch dance. We have not yet found an elegant solution to this, so please be patient.
 

@@ -1,5 +1,6 @@
 ### Getting Started
 * [Installation Instructions](Installation-Instructions)
+* [Capturing Log Output](Capturing-Log-Output)
 
 ### Development
 * [Contributing](Contributing)
