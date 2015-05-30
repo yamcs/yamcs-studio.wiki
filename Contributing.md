@@ -1,6 +1,6 @@
 Yamcs Studio is an Eclipse RCP project leveraging the Eclipse Workbench. The build process uses Maven with Tycho. This combination enables headless builds and improved dependency management.
 
-Since Yamcs Studio includes many features and plugins from CS-Studio, these projects are managed using git submodules. We could have also set up some central repository with all the CS-Studio binaries, but it's a lot more useful if you have the source code on your developer machine so that you can easily navigate the code, and make changes to it within Eclipse.
+Yamcs Studio includes many features and plugins from CS-Studio, these dependencies are managed using git submodules. We could have also set up some central repository with all the CS-Studio binaries, but it's a lot more useful if you have the source code on your developer machine so that you can navigate the code, and make changes to it within Eclipse.
 
 In what follows we'll explain how to build a product from the command line only. When you get that to work, you should follow the next section, which will explain how you can run products from within `Eclipse for RCP developers` instead. This is what you'll want for any serious development because with this setup there's no build step anymore. Note that you do need to go through the headless build first as this sets up your environment for the Eclipse build too.
 
@@ -17,7 +17,7 @@ git clone --recursive https://github.com/yamcs/yamcs-studio
 cd yamcs-studio
 ```
 
-Run the `make-platform.sh` helper script. This will do some checks and guide you through the whole process of setting up the CS-Studio dependencies.
+Run the `make-platform.sh` helper script. This will run some checks and guide you through the whole process of setting up the CS-Studio dependencies.
 ```
 ./make-platform.sh
 ```
@@ -27,18 +27,7 @@ With that out of the way, we're now ready to generate the actual Yamcs Studio pr
 ./make-product.sh
 ```
 
-The final Products can be found in `yamcs-studio-repository/target/products/`. There are 64-bit versions for Mac, Linux and Windows.
-
-### Keeping it up-to-date
-In general we try to stick to a stable version of our upstream CS-Studio dependencies so that you don't need to go through that lengthy process every time. Assuming that none of the submodules were updated, you typically only run `make-product.sh` to generate the Yamcs Studio product.
-
-If, however, `git status` starts outputting weird error messages, it may be time for you to update your entire CS-Studio Platform. You'll want to do something like this:
-```
-git submodule update
-./make-platform.sh
-./make-product.sh
-```
-This will give you the option to update your platform in-place, or to replace it entirely. Be aware that `git submodule update` will really update your submodules, thereby losing any local uncommited changes you may have made in there. This is because submodules by default are set to a detached HEAD. If you want to keep your changes when updating submodules, set them aside using `git stash`, or commit them on a branch which you can `git checkout` again after having updated your submodules.
+The generated products can be found in `yamcs-studio-repository/target/products/`. There are 64-bit versions for Mac, Linux and Windows.
 
 ### Next up, Eclipse
 
@@ -70,3 +59,14 @@ So, to fix the errors, open the launch configuration dialog (`Run > Run Configur
 You'll have to do this workaround every time you perform the synchronize/launch dance. We have not yet found an elegant solution to this, so please be patient.
 
 I would also recommend to tick the option `Validate plug-ins automatically prior to launching`. This will save you time.
+
+### Keeping your development copy up-to-date
+In general we try to stick to a stable version of our upstream CS-Studio dependencies so that you don't need to run `make-platform.sh` all the time. Assuming that none of the submodules were updated, you typically only run `make-product.sh` to generate the Yamcs Studio product.
+
+If, however, `git status` starts outputting weird error messages, it may be time for you to update your entire CS-Studio Platform. You'll want to do something like this:
+```
+git submodule update
+./make-platform.sh
+./make-product.sh
+```
+This will give you the option to update your platform in-place, or to replace it entirely. Be aware that `git submodule update` will really update your submodules, thereby losing any local uncommited changes you may have made in there. This is because submodules by default are set to a detached HEAD. If you want to keep your changes when updating submodules, set them aside using `git stash`, or commit them on a branch which you can `git checkout` again after having updated your submodules.
