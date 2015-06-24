@@ -6,7 +6,7 @@ In what follows we'll explain how to build a product from the command line only.
 
 
 ### Prerequisites
-* Eclipse for RCP developers (Luna recommended)
+* Eclipse for RCP developers (Mars recommended)
 * Oracle JDK 8
 * Maven
 
