@@ -46,7 +46,7 @@ With the previous steps all successfully completed, we now continue with getting
 - You can come back to this dialog when you want to checkout the source code of any of the hundreds of CS-Studio projects that are included under `css`.
 
 - Open `yamcs-studio-repository/yamcs-studio.product`
-![Product Testing](https://github.com/yamcs/yamcs-studio/wiki/images/product-testing.png)
+![Product Testing](/notes/images/product-testing.png)
 
 - Click `Launch an Eclipse Application`
 
